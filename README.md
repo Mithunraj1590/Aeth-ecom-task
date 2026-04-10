@@ -66,4 +66,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 Design File
 
-(https://www.figma.com/community/file/1273571982885059508)
+https://www.figma.com/community/file/1273571982885059508

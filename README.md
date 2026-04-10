@@ -61,3 +61,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `src/lib` - data-fetching and mapping utilities
 - `src/store` - Redux store and slices
 - `src/providers` - client providers (Redux, AOS, Lenis)
+
+
+
+Design File
+
+(https://www.figma.com/community/file/1273571982885059508)

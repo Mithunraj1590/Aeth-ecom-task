@@ -48,49 +48,57 @@ export async function getHomeProductSections(): Promise<{
   newArrivals: ProductCardProps[];
   topSelling: ProductCardProps[];
 }> {
-  const baseUrl = getProductsApiUrl();
-  const response = await fetch(`${baseUrl}?limit=100`, { next: { revalidate: 300 } });
+  try {
+    const baseUrl = getProductsApiUrl();
+    const response = await fetch(`${baseUrl}?limit=100`, { next: { revalidate: 300 } });
 
-  if (!response.ok) {
+    if (!response.ok) {
+      return { newArrivals: [], topSelling: [] };
+    }
+
+    const data = (await response.json()) as DummyProductsResponse;
+    const products = data.products ?? [];
+
+    const newArrivals = [...products]
+      .sort((a, b) => b.id - a.id)
+      .slice(0, HOME_PRODUCTS_LIMIT)
+      .map(mapToProductCard);
+
+    const topSelling = [...products]
+      .sort((a, b) => b.rating - a.rating)
+      .slice(0, HOME_PRODUCTS_LIMIT)
+      .map(mapToProductCard);
+
+    return { newArrivals, topSelling };
+  } catch {
     return { newArrivals: [], topSelling: [] };
   }
-
-  const data = (await response.json()) as DummyProductsResponse;
-  const products = data.products ?? [];
-
-  const newArrivals = [...products]
-    .sort((a, b) => b.id - a.id)
-    .slice(0, HOME_PRODUCTS_LIMIT)
-    .map(mapToProductCard);
-
-  const topSelling = [...products]
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, HOME_PRODUCTS_LIMIT)
-    .map(mapToProductCard);
-
-  return { newArrivals, topSelling };
 }
 
 export async function getProductListing(options: {
   limit?: number;
   skip?: number;
 }): Promise<{ products: ProductCardProps[]; total: number }> {
-  const limit = options.limit ?? 9;
-  const skip = options.skip ?? 0;
-  const baseUrl = getProductsApiUrl();
-  const url = new URL(baseUrl);
-  url.searchParams.set("limit", String(limit));
-  url.searchParams.set("skip", String(skip));
+  try {
+    const limit = options.limit ?? 9;
+    const skip = options.skip ?? 0;
+    const baseUrl = getProductsApiUrl();
+    const url = new URL(baseUrl);
+    url.searchParams.set("limit", String(limit));
+    url.searchParams.set("skip", String(skip));
 
-  const response = await fetch(url.toString(), { next: { revalidate: 300 } });
+    const response = await fetch(url.toString(), { next: { revalidate: 300 } });
 
-  if (!response.ok) {
+    if (!response.ok) {
+      return { products: [], total: 0 };
+    }
+
+    const data = (await response.json()) as DummyProductsResponse;
+    const products = (data.products ?? []).map(mapToProductCard);
+    const total = typeof data.total === "number" ? data.total : products.length;
+
+    return { products, total };
+  } catch {
     return { products: [], total: 0 };
   }
-
-  const data = (await response.json()) as DummyProductsResponse;
-  const products = (data.products ?? []).map(mapToProductCard);
-  const total = typeof data.total === "number" ? data.total : products.length;
-
-  return { products, total };
 }

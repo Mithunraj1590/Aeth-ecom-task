@@ -39,26 +39,32 @@ export default function NewArrivals({
         </h2>
 
         <div className="mt-8 sm:mt-10 lg:mt-12">
-          <Swiper
-            className="!overflow-visible"
-            onSwiper={setSwiper}
-            observer
-            observeParents
-            spaceBetween={16}
-            slidesPerView={1.9}
-            breakpoints={{
-              576: { slidesPerView: 2.2, spaceBetween: 18 },
-              768: { slidesPerView: 3, spaceBetween: 20 },
-              992: { slidesPerView: 4, spaceBetween: 20 },
-              1200: { slidesPerView: 4, spaceBetween: 24 },
-            }}
-          >
-            {products.map((product) => (
-              <SwiperSlide key={product.href}>
-                <ProductCard {...product} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          {products.length > 0 ? (
+            <Swiper
+              className="!overflow-visible"
+              onSwiper={setSwiper}
+              observer
+              observeParents
+              spaceBetween={16}
+              slidesPerView={1.9}
+              breakpoints={{
+                576: { slidesPerView: 2.2, spaceBetween: 18 },
+                768: { slidesPerView: 3, spaceBetween: 20 },
+                992: { slidesPerView: 4, spaceBetween: 20 },
+                1200: { slidesPerView: 4, spaceBetween: 24 },
+              }}
+            >
+              {products.map((product) => (
+                <SwiperSlide key={product.href}>
+                  <ProductCard {...product} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <div className="rounded-2xl border border-black/10 bg-white px-6 py-12 text-center">
+              <p className="m-0 text-base font-medium text-black/65">No products found.</p>
+            </div>
+          )}
         </div>
 
         <div className="mt-10 flex justify-center sm:mt-12 lg:mt-14">

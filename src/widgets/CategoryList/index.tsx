@@ -133,11 +133,17 @@ export default function CategoryList({
               <MobileFilterDrawer iconOnly />
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-x-6 sm:gap-y-10 lg:mt-10 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-10 xl:gap-x-6">
-              {products.map((p) => (
-                <ProductCard key={p.href} {...p} />
-              ))}
-            </div>
+            {products.length > 0 ? (
+              <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-x-6 sm:gap-y-10 lg:mt-10 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-10 xl:gap-x-6">
+                {products.map((p) => (
+                  <ProductCard key={p.href} {...p} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-8 rounded-2xl border border-black/10 bg-white px-6 py-12 text-center lg:mt-10">
+                <p className="m-0 text-base font-medium text-black/65">No products found.</p>
+              </div>
+            )}
 
             {totalPages > 1 ? (
               <nav

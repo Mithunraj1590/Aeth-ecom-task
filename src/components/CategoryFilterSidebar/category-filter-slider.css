@@ -1,0 +1,70 @@
+/* Dual range: ignore track hits, only thumbs receive pointer events (WebKit + Firefox). */
+.category-filter-dual-range__input {
+  --slider-track-height: 2px;
+  --slider-thumb-size: 1rem;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.category-filter-dual-range__input:focus {
+  outline: none;
+}
+
+.category-filter-dual-range__input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
+}
+
+.category-filter-dual-range__input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
+}
+
+.category-filter-dual-range__input::-webkit-slider-runnable-track {
+  height: var(--slider-track-height);
+  background: transparent;
+}
+
+.category-filter-dual-range__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border-radius: 9999px;
+  background: #000;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  /* Slightly above center for visual match. */
+  margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2 - 1px);
+}
+
+.category-filter-dual-range__input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.category-filter-dual-range__input::-moz-range-track {
+  height: var(--slider-track-height);
+  background: transparent;
+}
+
+.category-filter-dual-range__input::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border: 0;
+  border-radius: 9999px;
+  background: #000;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.category-filter-dual-range__input:active::-moz-range-thumb {
+  cursor: grabbing;
+}

@@ -1,0 +1,15 @@
+/* Blur peek/off-screen cards only on large screens (lg ≥ 992px — matches project breakpoint). */
+@media (width >= 62rem) {
+  .happy-customers-swiper .swiper-slide:not(.swiper-slide-fully-visible) .happy-customer-card {
+    filter: blur(1px);
+    opacity: 0.68;
+    transition:
+      filter 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .happy-customers-swiper .swiper-slide.swiper-slide-fully-visible .happy-customer-card {
+    filter: none;
+    opacity: 1;
+  }
+}
